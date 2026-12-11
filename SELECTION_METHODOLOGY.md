@@ -73,3 +73,39 @@ Les seuils sont des paramètres initiaux, pas des niveaux optimisés. Ils ne dé
 Le registre technique contient encore sept titres pilotes et ne constitue pas un univers PEA exhaustif. Le code de sélection accepte désormais séparément un univers de découverte et le registre PEA : le premier screening est réalisé sans filtre PEA, puis la vérification PEA intervient en couche 2 avec remplacement par les candidats suivants. L'application est prête à charger `data/discovery_financials.json`, mais ce fichier n'est pas encore produit ; tant qu'il est absent, l'interface reste explicitement en mode pilote et utilise les sept titres existants. Aucun screening élargi ni classement sur 3 691 sociétés ne doit être considéré comme exécuté à ce stade. L'étape suivante est d'alimenter ce fichier avec des données financières et de marché documentées, sans scraper les sites dont les conditions interdisent l'extraction.
 
 Le score final affiché est une mesure de classement relative, pas une probabilité de hausse ni une garantie de performance. Les données de fournisseurs gratuits peuvent être retardées, incomplètes ou soumises à des restrictions d'usage et de redistribution.
+
+## Moteur financier — panel Yahoo de 30 titres
+
+Le panel est une couche de recherche indépendante des portefeuilles PEA. Il utilise les cinq titres obligatoires du benchmark, plus 25 titres stratifiés depuis `data/discovery_universe.csv`. La vérification PEA est jointe par ISIN et reste obligatoire avant tout usage portefeuille ; le classement financier ne transforme jamais `unverified_pea` en titre éligible.
+
+### Formules et statuts
+
+- Croissance annualisée sur trois exercices : `((valeur_t / valeur_t-3)^(1/3) - 1) × 100`. Les deux valeurs doivent être disponibles et strictement positives ; sinon le résultat est « indisponible » ou « calcul impossible ».
+- Marge opérationnelle : `EBIT / chiffre d'affaires × 100`, seulement si le chiffre d'affaires est non nul.
+- Free Cash Flow : `flux de trésorerie opérationnels - |CapEx|`. Sa marge est `FCF / chiffre d'affaires × 100`.
+- ROIC : `EBIT × (1 - taux d'impôt effectif) / capital investi × 100`, où le capital investi est défini uniformément comme `dette financière totale + capitaux propres - trésorerie et placements court terme`. Le taux d'impôt utilise `Tax Provision / Pretax Income` si le résultat avant impôt est positif, sinon `Tax Rate For Calcs`. Un dénominateur nul/négatif rend le calcul impossible.
+- Dette nette / EBITDA : `(dette financière totale - trésorerie) / EBITDA`. EBITDA doit être strictement positif.
+- PEG classique : `Forward P/E / croissance annualisée du BPA estimée à 5 ans (en %)`. PER et croissance doivent être strictement positifs ; la croissance historique ne remplace jamais le consensus.
+- Sharpe : rendements quotidiens sur trois ans, excédentaires du taux EUR €STR journalier (ACT/360), annualisés par `sqrt(252)`. Il faut au moins 200 rendements alignés et une devise de cotation EUR ; sans série de taux ou historique suffisant, le statut reste « indisponible ».
+- Chaque indicateur porte une valeur, un statut (`calculated`, `unavailable`, `not_applicable`, `impossible`), une raison, une date de période et une source. Zéro reste une valeur disponible, jamais un substitut à l'absence.
+
+Banques et assurances utilisent un profil séparé : FCF opérationnel, marge FCF, ROIC industriel et dette nette / EBITDA sont `not_applicable`. Growth Quality financier utilise CA CAGR 30 %, résultat net CAGR 30 %, ROE 25 % et croissance BPA 1 an 15 %. Fort potentiel financier utilise CA CAGR 25 %, résultat net CAGR 30 %, ROE 25 % et croissance BPA 1 an 20 %.
+
+### Stratégies du panel et pondérations
+
+Les poids sont centralisés dans `scripts/financial_engine.py` (`STRATEGY_CONFIG`) ; le premier filtre est paramétré à 150, l'analyse stratégique à 25 et le portefeuille virtuel final à 5–10 lignes (`PIPELINE_CONFIG`). Le panel actuel de 30 est un échantillon de test, pas une limite d'architecture.
+
+| Stratégie | Pondérations | Éligibilité financière |
+|---|---|---|
+| Growth Quality | CA CAGR 3 ans 25 %, marge opérationnelle 20 %, ROIC 20 %, marge FCF 20 %, dette nette / EBITDA 15 % | 4 facteurs minimum et 75 % du poids ; CA CAGR obligatoire ; ROIC ou marge FCF obligatoire |
+| Growth Quality financier | CA CAGR 30 %, résultat net CAGR 30 %, ROE 25 %, croissance BPA 1 an 15 % | 3 facteurs minimum, 75 % du poids, CA CAGR et ROE obligatoires |
+| Fort potentiel | CA CAGR 30 %, EBIT CAGR 25 %, croissance BPA 5 ans 25 %, marge FCF 20 % | 3 facteurs minimum, 75 % du poids et au moins un indicateur de croissance positif |
+| Fort potentiel financier | CA CAGR 25 %, résultat net CAGR 30 %, ROE 25 %, croissance BPA 1 an 20 % | 3 facteurs minimum, 75 % du poids et au moins un indicateur de croissance positif |
+
+Pour chaque cohorte, chaque facteur devient un percentile entre 0 et 100 ; un score final est la moyenne pondérée des facteurs disponibles, après renormalisation des poids, si le seuil de couverture est respecté. Une dette nette / EBITDA plus faible est préférable. Le score est relatif au panel et ne constitue ni une probabilité ni un ordre.
+
+### Cache et exécution
+
+`scripts/refresh_selection_panel.py` lit le cache local 24 heures avant de requêter Yahoo, limite la collecte à l'échantillon de 30 et effectue les appels séquentiellement. Le cache brut réside dans `%LOCALAPPDATA%/StockPickingApp/yahoo_financial_panel_cache.json`, hors du dépôt. `--offline` reconstruit le snapshot sans réseau. Le JSON `data/financial_selection_panel.json` contient uniquement les données dérivées, les statuts et la provenance nécessaires à l'application.
+
+Le taux ECB a répondu HTTP 503 pendant ce premier panel : le Sharpe reste donc indisponible pour les 30 titres. Aucun appel ROIC.ai n'a été effectué ; seuls les cinq ROIC de son snapshot antérieur sont comparés quand Yahoo permet un calcul de même période.

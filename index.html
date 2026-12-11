@@ -84,6 +84,11 @@
 <section id="engines">
 <div class="section-head"><h3>Moteur de sélection · entonnoir en 3 couches</h3><span>150 → 25 → décision</span></div>
 <div id="layeredSelection"><div class="empty">Chargement des trois couches de sélection…</div></div>
+<div class="section-head"><h3>Classement financier · panel 30 sociétés</h3><span id="financialPanelUpdated">Chargement du panel…</span></div>
+<div id="financialPanelStatus" class="notice">Le panel est une analyse de recherche : aucune société n’est promue au portefeuille sans contrôle PEA récent.</div>
+<div class="grid" id="financialPanelSummary"></div>
+<div id="financialPanelTabs" class="row" role="tablist" aria-label="Stratégies financières"></div>
+<div id="financialPanelContent"><div class="empty">Chargement des classements financiers…</div></div>
 <div class="notice"><strong>Seuils provisoires :</strong> score final ≥ 75 = signal d'achat ; score inférieur à 40 = signal de vente / éviter ; entre les deux = conserver / surveiller. Ces seuils devront être testés sur historique avant toute utilisation réelle. La décision reste une aide à la décision, pas un ordre automatique.</div>
 </section>
 <section id="backtest">
@@ -117,6 +122,7 @@
 </main><footer class="foot"><span><strong>PEA LAB</strong> · Prototype privé</span><span>Build 0.2 · moteurs et backtest pilote</span></footer>
 <script src="./js/scoring-engines.js"></script>
 <script src="./js/layered-selection.js"></script>
+<script src="./js/financial-panel.js"></script>
 <script>
 // Navigation native par ancres HTML : aucun JavaScript requis.
 const ids=['fee','stop','capital'];try{const s=JSON.parse(localStorage.getItem('sppea-settings')||'{}');if(s.capital===10000)s.capital=1000;ids.forEach(id=>{if(s[id]!==undefined)document.getElementById(id).value=s[id]})}catch(e){}

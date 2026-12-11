@@ -371,7 +371,7 @@ def main():
         "EPS growth estimates use Yahoo's explicit +1y and +5y consensus fields; +5y is the PEG growth input and is never substituted by earningsGrowth.",
         "Sharpe uses daily adjusted-price returns in excess of the ECB €STR daily series (ACT/360), annualized with sqrt(252); missing rates leave Sharpe N/D.",
         "Relative return is calculated against the CAC 40 proxy for Paris-listed pilot securities; other exchanges remain N/D until a local benchmark mapping is verified.",
-        "ROIC remains N/D until a consistent tax rate and invested-capital definition are available.",
+        "Yahoo Finance does not provide direct ROIC in this integration; ROIC.ai reported ROIC is added separately when available.",
         "Automated access and redistribution rights must be checked before public use.",
     ]:
         if note not in limitations:
