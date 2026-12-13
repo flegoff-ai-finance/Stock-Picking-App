@@ -230,6 +230,19 @@ def calculate_metrics(instrument, risk_free_rates=None, risk_free_currency="EUR"
         "eps_cagr_3y_pct": _cagr(list(income.values()), "eps"),
     }
 
+    # Nombre d'exercices avec FCF négatif sur les trois derniers exercices disponibles.
+    fcf_history = []
+    for period, income_row in list(income.items())[:3]:
+        cashflow_row = cashflow.get(period)
+        cfo = _value(cashflow_row, "operating_cash_flow")
+        capex = _value(cashflow_row, "capex")
+        if cfo is not None and capex is not None:
+            fcf_history.append(cfo - abs(capex))
+    if len(fcf_history) == 3:
+        metrics["fcf_negative_years_3y"] = metric(sum(value < 0 for value in fcf_history), period_end_date=next(iter(income)))
+    else:
+        metrics["fcf_negative_years_3y"] = metric(status=UNAVAILABLE, reason="Trois exercices de flux de trésorerie complets requis")
+
     # Accélération : croissance du CA sur le dernier exercice moins celle de l'exercice précédent.
     revenue_periods = list(_rows_by_period(list(income.values())).items())
     if len(revenue_periods) >= 3:
