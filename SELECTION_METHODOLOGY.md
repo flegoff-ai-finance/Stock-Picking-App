@@ -70,6 +70,8 @@ Les seuils sont des paramètres initiaux, pas des niveaux optimisés. Ils ne dé
 
 ## État actuel et limites
 
+Le panel de recherche est désormais paramétré pour 60 titres (5 références + 55 titres stratifiés). Le fichier de résultats existant reste celui du dernier benchmark effectivement exécuté : il ne devient pas un panel de 60 tant qu’une collecte autorisée ou une source alternative n’a pas alimenté les 30 nouveaux titres.
+
 Le registre technique contient encore sept titres pilotes et ne constitue pas un univers PEA exhaustif. Le code de sélection accepte désormais séparément un univers de découverte et le registre PEA : le premier screening est réalisé sans filtre PEA, puis la vérification PEA intervient en couche 2 avec remplacement par les candidats suivants. L'application est prête à charger `data/discovery_financials.json`, mais ce fichier n'est pas encore produit ; tant qu'il est absent, l'interface reste explicitement en mode pilote et utilise les sept titres existants. Aucun screening élargi ni classement sur 3 691 sociétés ne doit être considéré comme exécuté à ce stade. L'étape suivante est d'alimenter ce fichier avec des données financières et de marché documentées, sans scraper les sites dont les conditions interdisent l'extraction.
 
 Le score final affiché est une mesure de classement relative, pas une probabilité de hausse ni une garantie de performance. Les données de fournisseurs gratuits peuvent être retardées, incomplètes ou soumises à des restrictions d'usage et de redistribution.
