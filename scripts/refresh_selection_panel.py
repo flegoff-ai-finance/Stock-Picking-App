@@ -484,7 +484,7 @@ def refresh(force=False, ttl_hours=CACHE_TTL_HOURS, pause=REQUEST_PAUSE_SECONDS,
             raw_instruments.append(cached)
             print(f"[{index}/{len(sample)}] cache {ticker}", flush=True)
             continue
-        print(f"[{index}/{len(sample)}] source distante {ticker}", flush=True)
+        print(f"[{index}/{len(sample)}] Yahoo {ticker}", flush=True)
         try:
             raw = fetch_one(source, pause=pause)
         except Exception as exc:
