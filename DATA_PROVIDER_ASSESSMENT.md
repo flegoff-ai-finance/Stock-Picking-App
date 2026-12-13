@@ -56,7 +56,7 @@ Un titre ne doit être classé dans une stratégie que si au moins deux facteurs
 
 1. Ne pas acheter d'abonnement à ce stade.
 2. Demander à EODHD une confirmation écrite couvrant : places européennes précises, mapping ISIN/ticker, champs de consensus EPS +5y, droits d'affichage sur une application web publique, stockage/cache des réponses et redistribution des scores calculés.
-3. Si la réponse est satisfaisante, faire un pilote limité à 30–50 sociétés européennes de tailles et de pays variés, puis contrôler manuellement les comptes et les données de consensus.
+3. Si la réponse est satisfaisante, faire un pilote limité à 60 sociétés européennes de tailles, pays et secteurs variés, puis contrôler manuellement les comptes et les données de consensus.
 4. Mesurer les taux de disponibilité par indicateur, les erreurs de mapping et la cohérence des calculs avant de traiter les 3 691 titres.
 5. N'activer le fichier `data/discovery_financials.json` dans le moteur que lorsque le pilote et les règles de fraîcheur/qualité sont validés.
 
