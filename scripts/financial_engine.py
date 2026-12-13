@@ -15,43 +15,55 @@ STRATEGY_CONFIG = {
     "growth_quality": {
         "label": "Growth Quality",
         "weights": {
-            "revenue_cagr_3y_pct": 25,
-            "operating_margin_pct": 20,
+            "revenue_cagr_3y_pct": 20,
+            "eps_cagr_3y_pct": 15,
             "roic_pct": 20,
-            "fcf_margin_pct": 20,
-            "net_debt_to_ebitda": 15,
+            "operating_margin_pct": 15,
+            "fcf_margin_pct": 15,
+            "net_debt_to_ebitda": 10,
+            "operating_margin_stability_3y_pct": 5,
         },
         "financial_weights": {
-            "revenue_cagr_3y_pct": 30,
-            "net_income_cagr_3y_pct": 30,
+            "revenue_cagr_3y_pct": 20,
+            "net_income_cagr_3y_pct": 25,
             "roe_pct": 25,
             "eps_growth_1y_pct": 15,
+            "eps_growth_5y_pct": 15,
         },
-        "minimum_factors": 4,
-        "financial_minimum_factors": 3,
-        "minimum_weight_pct": 75,
+        "minimum_factors": 5,
+        "financial_minimum_factors": 4,
+        "minimum_weight_pct": 80,
     },
     "high_potential": {
         "label": "Fort potentiel",
         "weights": {
-            "revenue_cagr_3y_pct": 30,
-            "operating_income_cagr_3y_pct": 25,
-            "eps_growth_5y_pct": 25,
-            "fcf_margin_pct": 20,
+            "revenue_cagr_3y_pct": 20,
+            "revenue_acceleration_3y_pp": 15,
+            "eps_growth_5y_pct": 20,
+            "operating_income_cagr_3y_pct": 15,
+            "operating_margin_pct": 10,
+            "peg": 10,
+            "roic_pct": 10,
         },
         "financial_weights": {
-            "revenue_cagr_3y_pct": 25,
-            "net_income_cagr_3y_pct": 30,
-            "roe_pct": 25,
-            "eps_growth_1y_pct": 20,
+            "revenue_cagr_3y_pct": 20,
+            "net_income_cagr_3y_pct": 20,
+            "eps_growth_5y_pct": 20,
+            "roe_pct": 20,
+            "peg": 10,
+            "eps_growth_1y_pct": 10,
         },
-        "minimum_factors": 3,
-        "minimum_weight_pct": 75,
+        "minimum_factors": 5,
+        "financial_minimum_factors": 5,
+        "minimum_weight_pct": 80,
     },
 }
 
-LOWER_IS_BETTER = {"net_debt_to_ebitda", "peg"}
+LOWER_IS_BETTER = {"net_debt_to_ebitda", "peg", "operating_margin_stability_3y_pct"}
 FINANCIAL_SECTOR_TERMS = ("bank", "insurance", "insurer", "financials", "diversified financial")
+BANK_TERMS = ("bank", "banks", "banking")
+INSURANCE_TERMS = ("insurance", "insurer", "insurers")
+
 PIPELINE_CONFIG = {
     "first_screen_max": 150,
     "strategic_review_max": 25,
@@ -215,7 +227,47 @@ def calculate_metrics(instrument, risk_free_rates=None, risk_free_currency="EUR"
         "revenue_cagr_3y_pct": _cagr(list(income.values()), "revenue"),
         "operating_income_cagr_3y_pct": _cagr(list(income.values()), "operating_income"),
         "net_income_cagr_3y_pct": _cagr(list(income.values()), "net_income"),
+        "eps_cagr_3y_pct": _cagr(list(income.values()), "eps"),
     }
+
+    # Nombre d'exercices avec FCF négatif sur les trois derniers exercices disponibles.
+    fcf_history = []
+    for period, income_row in list(income.items())[:3]:
+        cashflow_row = cashflow.get(period)
+        cfo = _value(cashflow_row, "operating_cash_flow")
+        capex = _value(cashflow_row, "capex")
+        if cfo is not None and capex is not None:
+            fcf_history.append(cfo - abs(capex))
+    if len(fcf_history) == 3:
+        metrics["fcf_negative_years_3y"] = metric(sum(value < 0 for value in fcf_history), period_end_date=next(iter(income)))
+    else:
+        metrics["fcf_negative_years_3y"] = metric(status=UNAVAILABLE, reason="Trois exercices de flux de trésorerie complets requis")
+
+    # Accélération : croissance du CA sur le dernier exercice moins celle de l'exercice précédent.
+    revenue_periods = list(_rows_by_period(list(income.values())).items())
+    if len(revenue_periods) >= 3:
+        (latest_date, latest_row), (prior_date, prior_row), (older_date, older_row) = revenue_periods[:3]
+        latest_revenue, prior_revenue, older_revenue = (_value(row, "revenue") for row in (latest_row, prior_row, older_row))
+        if all(value is not None and value > 0 for value in (latest_revenue, prior_revenue, older_revenue)):
+            latest_growth = (latest_revenue / prior_revenue - 1) * 100
+            prior_growth = (prior_revenue / older_revenue - 1) * 100
+            metrics["revenue_acceleration_3y_pp"] = metric(latest_growth - prior_growth, period_end_date=latest_date)
+        else:
+            metrics["revenue_acceleration_3y_pp"] = metric(status=IMPOSSIBLE, reason="Accélération impossible avec des chiffres d'affaires nuls ou négatifs", period_end_date=latest_date)
+    else:
+        metrics["revenue_acceleration_3y_pp"] = metric(status=UNAVAILABLE, reason="Trois exercices de chiffre d'affaires requis")
+
+    # Stabilité de marge : écart-type des marges EBIT annuelles sur les quatre derniers exercices.
+    margin_values = []
+    for period, row in revenue_periods[:4]:
+        revenue_value = _value(row, "revenue")
+        ebit_value = _value(row, "operating_income")
+        if revenue_value is not None and revenue_value > 0 and ebit_value is not None:
+            margin_values.append(ebit_value / revenue_value * 100)
+    if len(margin_values) >= 3:
+        metrics["operating_margin_stability_3y_pct"] = metric(statistics.pstdev(margin_values), period_end_date=revenue_periods[0][0])
+    else:
+        metrics["operating_margin_stability_3y_pct"] = metric(status=UNAVAILABLE, reason="Au moins trois marges opérationnelles annuelles sont requises")
     if not income:
         latest_period = None
         latest_income = latest_balance = latest_cashflow = None
@@ -383,8 +435,21 @@ def _percentile(values, value, lower_is_better=False):
     return 100 - score if lower_is_better else score
 
 
+def _peer_group(instrument):
+    sector = str(instrument.get("sector") or "").casefold().strip()
+    industry = str(instrument.get("industry") or "").casefold().strip()
+    combined = f"{sector} {industry}"
+    if any(term in combined for term in BANK_TERMS):
+        return "bank"
+    if any(term in combined for term in INSURANCE_TERMS):
+        return "insurance"
+    if any(term in combined for term in FINANCIAL_SECTOR_TERMS):
+        return "financial_other"
+    return sector or "unknown"
+
+
 def score_panel(instruments, config=None):
-    """Rank each named strategy only among eligible, sufficiently documented rows."""
+    """Rank strategies by sector peers; missing secondary factors reduce the score."""
     config = config or STRATEGY_CONFIG
     output = {}
     for strategy_key, strategy_config in config.items():
@@ -403,23 +468,50 @@ def score_panel(instruments, config=None):
                 reasons.append(f"Données disponibles pour {present_count}/{minimum_factors} facteurs minimum")
             if present_weight < strategy_config["minimum_weight_pct"]:
                 reasons.append(f"Poids documenté {present_weight:.0f}% < {strategy_config['minimum_weight_pct']}% requis")
+
             if strategy_key == "growth_quality":
-                if available.get("revenue_cagr_3y_pct") is None:
+                revenue_growth = available.get("revenue_cagr_3y_pct")
+                if revenue_growth is None:
                     reasons.append("Croissance du chiffre d’affaires obligatoire indisponible")
-                if is_financial and available.get("roe_pct") is None:
-                    reasons.append("ROE obligatoire pour le profil financier")
-                if not is_financial and available.get("roic_pct") is None and available.get("fcf_margin_pct") is None:
+                elif revenue_growth <= 0:
+                    reasons.append("Croissance du chiffre d’affaires négative ou nulle sur trois ans")
+                if is_financial:
+                    if available.get("roe_pct") is None:
+                        reasons.append("ROE obligatoire pour le profil financier")
+                elif available.get("roic_pct") is None and available.get("fcf_margin_pct") is None:
                     reasons.append("ROIC ou marge FCF obligatoire indisponible")
+                fcf_negative_years = _metric_value(metrics, "fcf_negative_years_3y")
+                if not is_financial and fcf_negative_years is not None and fcf_negative_years >= 2:
+                    reasons.append("FCF négatif sur au moins deux des trois derniers exercices")
             else:
-                growth_values = [available.get("revenue_cagr_3y_pct"), available.get("net_income_cagr_3y_pct") if is_financial else available.get("operating_income_cagr_3y_pct"), available.get("eps_growth_1y_pct") if is_financial else available.get("eps_growth_5y_pct")]
+                revenue_growth = available.get("revenue_cagr_3y_pct")
+                if revenue_growth is None:
+                    reasons.append("Croissance du chiffre d’affaires obligatoire indisponible")
+                growth_values = [
+                    available.get("revenue_cagr_3y_pct"),
+                    available.get("net_income_cagr_3y_pct") if is_financial else available.get("operating_income_cagr_3y_pct"),
+                    available.get("eps_growth_5y_pct"),
+                ]
                 if not any(value is not None and value > 0 for value in growth_values):
                     reasons.append("Aucun indicateur de croissance positif disponible")
+
+            checks = metrics.get("quality_checks") or {}
+            if checks.get("currency_match") is False:
+                reasons.append("Incohérence entre devise des états financiers et devise de cotation")
+            if checks.get("ticker_match") is False or checks.get("name_match") is False:
+                reasons.append("Contrôle d'identité du titre non conforme")
+            balance_checks = checks.get("balance_identity") or []
+            if any(item.get("balance_identity_ok") is False for item in balance_checks):
+                reasons.append("Identité du bilan non respectée sur au moins un exercice")
+
             pea_status = instrument.get("pea_status", "unknown")
+            peer_group = _peer_group(instrument)
             row = {
                 "ticker": instrument.get("ticker"),
                 "name": instrument.get("name"),
                 "isin": instrument.get("isin"),
                 "sector": instrument.get("sector"),
+                "peer_group": peer_group,
                 "pea_status": pea_status,
                 "pea_verified": pea_status == "eligible" and bool(instrument.get("pea_checked_at")),
                 "score": None,
@@ -431,11 +523,12 @@ def score_panel(instruments, config=None):
                 "missing_data": [],
                 "last_updated_utc": instrument.get("retrieved_at_utc"),
             }
+            peer_instruments = [other for other in instruments if _peer_group(other) == peer_group]
             for key, weight in weights.items():
                 value = available[key]
                 component_status = (metrics.get(key) or {}).get("status", UNAVAILABLE)
                 component = _percentile(
-                    [_metric_value(other.get("metrics") or {}, key) for other in instruments],
+                    [_metric_value(other.get("metrics") or {}, key) for other in peer_instruments],
                     value,
                     key in LOWER_IS_BETTER,
                 )
@@ -443,8 +536,8 @@ def score_panel(instruments, config=None):
                 if value is None:
                     row["missing_data"].append({"metric": key, "status": component_status, "reason": (metrics.get(key) or {}).get("reason")})
             if not reasons and present_weight:
-                weighted = sum(item["subscore"] * item["weight_pct"] for item in row["factors"].values() if item["subscore"] is not None)
-                row["score"] = round(weighted / present_weight, 2)
+                # Pondération fixe sur 100 : les facteurs manquants ne sont pas redistribués.
+                row["score"] = round(sum(item["subscore"] * item["weight_pct"] for item in row["factors"].values() if item["subscore"] is not None) / 100, 2)
             rows.append(row)
         eligible_rows = sorted((row for row in rows if row["eligible"]), key=lambda row: (-row["score"], row["ticker"] or ""))
         for rank, row in enumerate(eligible_rows, 1):

@@ -14,7 +14,7 @@ Le pipeline doit distinguer :
 
 | Source | Couverture / quota gratuit | Fondamentaux | Limite principale | Décision |
 |---|---|---|---|---|
-| FinanceDatabase | Univers de 3 691 lignes dans le snapshot actuel | Non | Référentiel de symboles et métadonnées, pas une source financière à jour | Conserver pour la découverte uniquement |
+| FinanceDatabase | Univers de 3 722 lignes dans le snapshot actuel | Non | Référentiel de symboles et métadonnées, pas une source financière à jour | Conserver pour la découverte uniquement |
 | EODHD | 20 appels API/jour ; 1 an de cours EOD en gratuit | Non dans l'offre gratuite | Les fondamentaux nécessitent le forfait Fundamentals ; l'historique EOD est un autre forfait | Meilleur candidat pour un pilote européen si le coût et les droits d'affichage sont acceptables |
 | Financial Modeling Prep (FMP) | 250 appels/jour sur Basic | Limité aux données US dans l'offre gratuite | Les données européennes nécessitent une offre payante ; les droits d'affichage/redistribution nécessitent un accord spécifique | Ne pas retenir comme source gratuite pour notre univers européen |
 | Yahoo Finance / yfinance | Pas d'API Finance publique officielle documentée pour ce cas | Champs variables selon le titre | Les conditions Yahoo interdisent la collecte automatisée sans permission préalable et la redistribution des données | Retirer comme source automatisée du pipeline public, sauf autorisation écrite |
@@ -31,7 +31,7 @@ Ces tarifs sont ceux affichés au moment de la recherche et peuvent évoluer. Le
 
 ## Couverture de l'univers actuel
 
-Le fichier `data/discovery_universe.csv` contient 3 691 ISIN uniques. La répartition de taille déclarée par la source est :
+Le fichier `data/discovery_universe.csv` contient 3 722 lignes candidates (le nombre d'ISIN uniques doit être contrôlé séparément). La répartition de taille déclarée par la source est :
 - Nano Cap : 1 113
 - Micro Cap : 851
 - Small Cap : 767
@@ -56,7 +56,7 @@ Un titre ne doit être classé dans une stratégie que si au moins deux facteurs
 
 1. Ne pas acheter d'abonnement à ce stade.
 2. Demander à EODHD une confirmation écrite couvrant : places européennes précises, mapping ISIN/ticker, champs de consensus EPS +5y, droits d'affichage sur une application web publique, stockage/cache des réponses et redistribution des scores calculés.
-3. Si la réponse est satisfaisante, faire un pilote limité à 30–50 sociétés européennes de tailles et de pays variés, puis contrôler manuellement les comptes et les données de consensus.
+3. Si la réponse est satisfaisante, faire un pilote limité au panel de recherche de 150 sociétés européennes de tailles, pays et secteurs variés, puis contrôler manuellement les comptes et les données de consensus.
 4. Mesurer les taux de disponibilité par indicateur, les erreurs de mapping et la cohérence des calculs avant de traiter les 3 691 titres.
 5. N'activer le fichier `data/discovery_financials.json` dans le moteur que lorsque le pilote et les règles de fraîcheur/qualité sont validés.
 

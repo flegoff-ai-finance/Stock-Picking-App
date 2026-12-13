@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh a bounded 30-company Yahoo Finance panel and publish derived metrics."""
+"""Refresh a bounded 60-company research panel and publish derived metrics."""
 from __future__ import annotations
 
 import argparse
@@ -29,8 +29,8 @@ CACHE_PATH = CACHE_ROOT / "StockPickingApp" / "yahoo_financial_panel_cache.json"
 CACHE_TTL_HOURS = 24
 REQUEST_PAUSE_SECONDS = 1.0
 PANEL_CAPS = {
-    "Nano Cap": 2, "Micro Cap": 3, "Small Cap": 5,
-    "Mid Cap": 6, "Large Cap": 6, "Mega Cap": 3,
+    "Nano Cap": 4, "Micro Cap": 7, "Small Cap": 11,
+    "Mid Cap": 13, "Large Cap": 17, "Mega Cap": 3,
 }
 MANDATORY = [
     ("LVMH", "MC.PA", "FR0000121014"),
@@ -411,7 +411,7 @@ def build_panel(raw_instruments, risk_free_rates, now=None):
         "generated_at_utc": now.isoformat(),
         "provider": "Yahoo Finance via yfinance",
         "provider_version": "yfinance",
-        "sample_source": "30-title stratified panel from data/discovery_universe.csv, with five required tickers",
+        "sample_source": "60-title stratified panel from data/discovery_universe.csv, with five required tickers",
         "sample_size": len(instruments),
         "pea_eligibility": {
             "policy": pea_eligibility_report["policy"],
@@ -471,7 +471,7 @@ def refresh(force=False, ttl_hours=CACHE_TTL_HOURS, pause=REQUEST_PAUSE_SECONDS,
             if cached:
                 raw_instruments.append(cached)
                 freshness = "frais" if cache_is_fresh(cached, now) else "périmé"
-                print(f"[{index}/30] cache hors ligne {ticker} ({freshness})", flush=True)
+                print(f"[{index}/{len(sample)}] cache hors ligne {ticker} ({freshness})", flush=True)
             else:
                 raw_instruments.append({
                     "source": source, "retrieved_at_utc": None, "request_status": {},
@@ -482,9 +482,9 @@ def refresh(force=False, ttl_hours=CACHE_TTL_HOURS, pause=REQUEST_PAUSE_SECONDS,
             continue
         if not force and cached and cache_is_fresh(cached, now):
             raw_instruments.append(cached)
-            print(f"[{index}/30] cache {ticker}", flush=True)
+            print(f"[{index}/{len(sample)}] cache {ticker}", flush=True)
             continue
-        print(f"[{index}/30] Yahoo {ticker}", flush=True)
+        print(f"[{index}/{len(sample)}] Yahoo {ticker}", flush=True)
         try:
             raw = fetch_one(source, pause=pause)
         except Exception as exc:
@@ -527,7 +527,7 @@ def refresh(force=False, ttl_hours=CACHE_TTL_HOURS, pause=REQUEST_PAUSE_SECONDS,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="Ignore le cache local et rafraîchit les 30 titres")
+    parser.add_argument("--refresh", action="store_true", help="Ignore le cache local et rafraîchit tout le panel configuré")
     parser.add_argument("--offline", action="store_true", help="Reconstruit depuis le cache sans aucun appel réseau")
     parser.add_argument("--cache-ttl-hours", type=int, default=CACHE_TTL_HOURS)
     parser.add_argument("--pause-seconds", type=float, default=REQUEST_PAUSE_SECONDS)

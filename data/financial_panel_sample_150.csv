@@ -1,0 +1,151 @@
+candidate_id,name,isin,ticker,issuer_country,market,exchange,currency,market_cap,sector,industry,sample_role
+fd:FR0000121014,"LVMH Moët Hennessy - Louis Vuitton, Societe Europeenne",FR0000121014,MC.PA,France,Euronext Paris,PAR,EUR,Mega Cap,Consumer Discretionary,Apparel & Luxury Goods,mandatory
+fd:DE0007164600,SAP SE,DE0007164600,SAP.DE,Germany,XETRA,GER,EUR,Mega Cap,Information Technology,Software,mandatory
+fd:NL0010273215,ASML Holding N.V.,NL0010273215,ASML.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Mega Cap,Information Technology,Semiconductors & Chip Equipment,mandatory
+fd:IT0003128367,Enel SpA,IT0003128367,ENEL.MI,Italy,Borsa Italiana,MIL,EUR,Large Cap,Utilities,Multi-Utilities,mandatory
+fd:SE0000115446,AB Volvo (publ),SE0000115446,VOLV-B.ST,Sweden,Nasdaq Stockholm,STO,SEK,Large Cap,Industrials,Machinery,mandatory
+fd:ATBIOGENA005,Biogena Group Invest Ag,ATBIOGENA005,BIO.VI,Austria,Vienna Stock Exchange,VIE,EUR,Nano Cap,Consumer Staples,Food Products,stratified
+fd:BE0974260896,Celyad Oncology SA,BE0974260896,CYAD.BR,Belgium,Euronext Brussels,BRU,EUR,Nano Cap,Health Care,Biotechnology,stratified
+fd:CY0102630916,Petrolia SE,CY0102630916,PSE.OL,Cyprus,Euronext Oslo Børs,OSL,NOK,Nano Cap,Energy,Oilfield Services & Equipment,stratified
+fd:DK0010247956,Brondbyernes IF Fodbold A/S,DK0010247956,BIF.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Nano Cap,Communication Services,Entertainment,stratified
+fd:BG1100025052,Advance Terrafund REIT,BG1100025052,11B.F,Bulgaria,Frankfurt Stock Exchange,FRA,EUR,Micro Cap,Real Estate,Retail REITs,stratified
+fd:FI4000153465,Alexandria Group Oyj,FI4000153465,ALEX.HE,Finland,Nasdaq Helsinki,HEL,EUR,Micro Cap,Financials,Capital Markets,stratified
+fd:GRS289103004,Alumil Aluminium Industry S.A.,GRS289103004,ALMY.AT,Greece,Euronext Athens,ATH,EUR,Micro Cap,Materials,Mining & Metals,stratified
+fd:EE3100001751,AS Silvano Fashion Group,EE3100001751,SFG.WA,Estonia,Warsaw Stock Exchange,WSE,PLN,Micro Cap,Consumer Discretionary,Apparel & Luxury Goods,stratified
+fd:HU0000074844,Zwack Unicum Nyrt.,HU0000074844,ZWACK.BD,Hungary,Budapest Stock Exchange,BUD,HUF,Micro Cap,Consumer Staples,Beverages,stratified
+fd:PTPTC0AM0009,"Pharol, SGPS S.A.",PTPTC0AM0009,PHR.LS,Portugal,Euronext Lisbon,LIS,EUR,Micro Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:SK1120010287,"Tatry mountain resorts, a.s.",SK1120010287,TMR.PR,Slovakia,Prague Stock Exchange,PRA,CZK,Micro Cap,Consumer Discretionary,Hospitality & Leisure,stratified
+fd:IE00BLP58571,Irish Continental Group Plc,IE00BLP58571,IR5B.MU,Ireland,Munich Stock Exchange,MUN,EUR,Small Cap,Industrials,Shipping,stratified
+fd:IS0000000040,Embla Medical hf.,IS0000000040,EMBLA.CO,Iceland,Nasdaq Copenhagen,CPH,DKK,Small Cap,Health Care,Medical Devices & Supplies,stratified
+fd:LU1701428291,Nexa Resources S.A.,LU1701428291,NE0.F,Luxembourg,Frankfurt Stock Exchange,FRA,EUR,Small Cap,Materials,Mining & Metals,stratified
+fd:NO0010215684,Akastor ASA,NO0010215684,AKAST.OL,Norway,Euronext Oslo Børs,OSL,NOK,Small Cap,Energy,Oilfield Services & Equipment,stratified
+fd:PLGPW0000017,Gielda Papierów Wartosciowych w Warszawie S.A.,PLGPW0000017,GPW.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Small Cap,Financials,Capital Markets,stratified
+fd:ES0105287009,"Aedas Homes, S.A.",ES0105287009,1QK.F,Spain,Frankfurt Stock Exchange,FRA,EUR,Small Cap,Real Estate,Real Estate Development & Services,stratified
+fd:CZ0009000121,Kofola CeskoSlovensko a.s.,CZ0009000121,KOFOL.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Small Cap,Consumer Staples,Beverages,stratified
+fd:MT0000780107,Kambi Group plc,MT0000780107,KAMBI.ST,Malta,Nasdaq Stockholm,STO,SEK,Small Cap,Consumer Discretionary,Hospitality & Leisure,stratified
+fd:DE000A2NBTL2,Schaltbau Holding AG,DE000A2NBTL2,SLT.HM,Germany,Hamburg Stock Exchange,HAM,EUR,Small Cap,Industrials,Rail & Road Transport,stratified
+fd:BG1100114062,Eurohold Bulgaria AD,BG1100114062,EUBG.DE,Bulgaria,XETRA,GER,EUR,Small Cap,Utilities,Electric Utilities,stratified
+fd:AT000000ETS9,EuroTeleSites AG,AT000000ETS9,ETS.VI,Austria,Vienna Stock Exchange,VIE,EUR,Small Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:SI0031102120,"Krka, d. d.",SI0031102120,KRK.WA,Slovenia,Warsaw Stock Exchange,WSE,PLN,Mid Cap,Health Care,Pharmaceuticals,stratified
+fd:LI0355147575,Liechtensteinische Landesbank Aktiengesellschaft,LI0355147575,LLS1.F,Liechtenstein,Frankfurt Stock Exchange,FRA,EUR,Mid Cap,Financials,Banks,stratified
+fd:DE0005653604,EIFELHOEHEN-KLINIK AG Inhaber-A,DE0005653604,EIF.DE,Germany,XETRA,GER,EUR,Mid Cap,,,stratified
+fd:BE0165385973,Melexis NV,BE0165385973,MELE.BR,Belgium,Euronext Brussels,BRU,EUR,Mid Cap,Information Technology,Semiconductors & Chip Equipment,stratified
+fd:FI0009000459,Huhtamäki Oyj,FI0009000459,HUH1V.HE,Finland,Nasdaq Helsinki,HEL,EUR,Mid Cap,Materials,Packaging,stratified
+fd:FR0011726835,Gaztransport & Technigaz SA,FR0011726835,GTT.PA,France,Euronext Paris,PAR,EUR,Mid Cap,Energy,Oilfield Services & Equipment,stratified
+fd:IT0001233417,A2A S.p.A.,IT0001233417,A2A.MI,Italy,Borsa Italiana,MIL,EUR,Mid Cap,Utilities,Multi-Utilities,stratified
+fd:NL00150006R6,Ctp N.V.,NL00150006R6,CTPNV.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Mid Cap,Real Estate,Real Estate Development & Services,stratified
+fd:GRS260333000,Hellenic Telecommunications Organization S.A.,GRS260333000,HTO.AT,Greece,Euronext Athens,ATH,EUR,Mid Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:HU0000123096,Richter Gedeon Vegyeszeti Gyar Nyilvanosan Mukodo Rt.,HU0000123096,RICHT.BD,Hungary,Budapest Stock Exchange,BUD,HUF,Mid Cap,Health Care,Pharmaceuticals,stratified
+fd:PTSON0AM0001,Sonae SGPS SA,PTSON0AM0001,SON.LS,Portugal,Euronext Lisbon,LIS,EUR,Mid Cap,Industrials,Conglomerates,stratified
+fd:CZ0008019106,"Komercni banka, a.s.",CZ0008019106,KOMB.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Mid Cap,Financials,Banks,stratified
+fd:DK0060634707,Royal Unibrew A S,DK0060634707,RBREW.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Mid Cap,Consumer Staples,Beverages,stratified
+fd:CY0200352116,Frontline Plc,CY0200352116,FRO.OL,Cyprus,Euronext Oslo Børs,OSL,NOK,Large Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:LU1598757687,ArcelorMittal,LU1598757687,MT.AS,Luxembourg,Euronext Amsterdam,AMS,EUR,Large Cap,Materials,Mining & Metals,stratified
+fd:ES0127797019,"EDP Renovaveis, S.A.",ES0127797019,EDPR.LS,Spain,Euronext Lisbon,LIS,EUR,Large Cap,Utilities,Power Producers & Renewables,stratified
+fd:SE0015961909,Hexagon AB,SE0015961909,HEXA-B.ST,Sweden,Nasdaq Stockholm,STO,SEK,Large Cap,Information Technology,Electronic Components & Instruments,stratified
+fd:IE00BLP1HW54,Aon Plc Class A,IE00BLP1HW54,4VK.DE,Ireland,XETRA,GER,EUR,Large Cap,Financials,Insurance,stratified
+fd:NO0010063308,Telenor ASA,NO0010063308,TEL.OL,Norway,Euronext Oslo Børs,OSL,NOK,Large Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:PLLPP0000011,LPP S.A. Inhaber-Aktien ZY 2,PLLPP0000011,LPP.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Large Cap,Consumer Discretionary,Apparel & Luxury Goods,stratified
+fd:MT0001770107,Samara Asset Group plc,MT0001770107,SRAG.DE,Malta,XETRA,GER,EUR,Large Cap,Financials,Capital Markets,stratified
+fd:FR0000121964,Klépierre S.A.,FR0000121964,LI.PA,France,Euronext Paris,PAR,EUR,Large Cap,Real Estate,Retail REITs,stratified
+fd:AT0000743059,OMV Aktiengesellschaft,AT0000743059,OMV.VI,Austria,Vienna Stock Exchange,VIE,EUR,Large Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:BE0974293251,Anheuser Busch Inbev SA NV,BE0974293251,ABI.BR,Belgium,Euronext Brussels,BRU,EUR,Large Cap,Consumer Staples,Beverages,stratified
+fd:FI0009014369,Orion Oyj Class B,FI0009014369,ORNAV.HE,Finland,Nasdaq Helsinki,HEL,EUR,Large Cap,Health Care,Pharmaceuticals,stratified
+fd:GRS434003000,Public Power Corporation S.A.,GRS434003000,PPC.AT,Greece,Euronext Athens,ATH,EUR,Large Cap,Utilities,Power Producers & Renewables,stratified
+fd:IT0003856405,Leonardo S.p.a.,IT0003856405,LDO.MI,Italy,Borsa Italiana,MIL,EUR,Large Cap,Industrials,Aerospace & Defense,stratified
+fd:HU0000153937,MOL Hungarian Oil & Gas Plc Class A,HU0000153937,MOL.BD,Hungary,Budapest Stock Exchange,BUD,HUF,Large Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:DK0060336014,Novonesis Novozymes B,DK0060336014,NSIS-B.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Large Cap,Materials,Chemicals,stratified
+fd:NL0000334118,ASM International N.V.,NL0000334118,ASM.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Large Cap,Information Technology,Semiconductors & Chip Equipment,stratified
+fd:ES0113900J37,"Banco Santander, S.A.",ES0113900J37,BSD2.DE,Spain,XETRA,GER,EUR,Mega Cap,Financials,Banks,stratified
+fd:FR0000120321,L'Oreal S.A.,FR0000120321,OR.PA,France,Euronext Paris,PAR,EUR,Mega Cap,Consumer Staples,Personal Care,stratified
+fd:DE0007236101,Siemens Aktiengesellschaft,DE0007236101,SIE.DE,Germany,XETRA,GER,EUR,Mega Cap,Industrials,Machinery,stratified
+fd:LV0000100402,A/S Kurzemes Atslega 1,LV0000100402,UKH.MU,Latvia,Munich Stock Exchange,MUN,EUR,Nano Cap,Consumer Discretionary,Household Durables,stratified
+fd:LT0000131872,Novaturas AB,LT0000131872,NTU.WA,Lithuania,Warsaw Stock Exchange,WSE,PLN,Nano Cap,Consumer Discretionary,Hospitality & Leisure,stratified
+fd:PLHRDEX00021,Starhedge S.A.,PLHRDEX00021,SHG.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Nano Cap,,,stratified
+fd:HU0000170824,AKKO Invest Nyrt.,HU0000170824,AKKO.BD,Hungary,Budapest Stock Exchange,BUD,HUF,Nano Cap,,,stratified
+fd:FR0014007LW0,Crypto Blockchain Industries,FR0014007LW0,ALCBI.PA,France,Euronext Paris,PAR,EUR,Nano Cap,,,stratified
+fd:EE0000000453,Elkop SE,EE0000000453,EKP.WA,Estonia,Warsaw Stock Exchange,WSE,PLN,Nano Cap,Real Estate,Real Estate Development & Services,stratified
+fd:SE0022725743,KB Components,SE0022725743,KBC.ST,Sweden,Nasdaq Stockholm,STO,SEK,Micro Cap,,,stratified
+fd:GRS295003008,Y/knot S.A.,GRS295003008,YKNOT.AT,Greece,Euronext Athens,ATH,EUR,Micro Cap,,,stratified
+fd:PTSCP0AM0001,"Sporting Clube de Portugal - Futebol, SAD",PTSCP0AM0001,SCP.LS,Portugal,Euronext Lisbon,LIS,EUR,Micro Cap,Communication Services,Entertainment,stratified
+fd:IE00BDC5DG00,Kenmare Resources Ltd.,IE00BDC5DG00,JEVA.F,Ireland,Frankfurt Stock Exchange,FRA,EUR,Micro Cap,Materials,Mining & Metals,stratified
+fd:NO0010014632,ArcticZymes Technologies ASA,NO0010014632,AZT.OL,Norway,Euronext Oslo Børs,OSL,NOK,Micro Cap,Health Care,Biotechnology,stratified
+fd:CY0109232112,Cairo Mezz PLC,CY0109232112,CAIROMEZ.AT,Cyprus,Euronext Athens,ATH,EUR,Micro Cap,Financials,Capital Markets,stratified
+fd:LU1092234845,Orion Engineered Carbons S.A.,LU1092234845,0OE.F,Luxembourg,Frankfurt Stock Exchange,FRA,EUR,Micro Cap,Materials,Chemicals,stratified
+fd:DE0005130108,msg life ag,DE0005130108,MSGL.HM,Germany,Hamburg Stock Exchange,HAM,EUR,Micro Cap,Information Technology,Software,stratified
+fd:ES0106000013,"Adolfo Dominguez, S.A.",ES0106000013,ADZ.MU,Spain,Munich Stock Exchange,MUN,EUR,Micro Cap,Consumer Discretionary,Apparel & Luxury Goods,stratified
+fd:AT0000815402,UBM Development AG,AT0000815402,UBS.VI,Austria,Vienna Stock Exchange,VIE,EUR,Micro Cap,Real Estate,Real Estate Development & Services,stratified
+fd:BE0974380124,Ekopak NV,BE0974380124,EKOP.BR,Belgium,Euronext Brussels,BRU,EUR,Micro Cap,Utilities,Water Utilities,stratified
+fd:CZ1008000310,Doosan Skoda Power as,CZ1008000310,DSPW.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Small Cap,Industrials,Electrical Equipment,stratified
+fd:MT0002400118,UIE Plc,MT0002400118,UIE.CO,Malta,Nasdaq Copenhagen,CPH,DKK,Small Cap,Consumer Staples,Food Products,stratified
+fd:BG11SOSOBT18,Sopharma AD,BG11SOSOBT18,SPH.WA,Bulgaria,Warsaw Stock Exchange,WSE,PLN,Small Cap,Health Care,Health Care Providers,stratified
+fd:FI0009013114,Alma Media Oyj,FI0009013114,ALMA.HE,Finland,Nasdaq Helsinki,HEL,EUR,Small Cap,Communication Services,Media,stratified
+fd:IT0004098510,Gas Plus S.p.A.,IT0004098510,GSP.MI,Italy,Borsa Italiana,MIL,EUR,Small Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:NO0010112675,REC Silicon ASA,NO0010112675,R3Q.MU,Norway,Munich Stock Exchange,MUN,EUR,Small Cap,Materials,Chemicals,stratified
+fd:NL0000371243,Nedap N.V.,NL0000371243,NEDAP.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Small Cap,Information Technology,Electronic Components & Instruments,stratified
+fd:SE0011426428,Altra Fastigheter AB (publ),SE0011426428,ALTRA.ST,Sweden,Nasdaq Stockholm,STO,SEK,Small Cap,Real Estate,Real Estate Development & Services,stratified
+fd:LU2592315662,d'Amico International Shipping S.A.,LU2592315662,DIS.MI,Luxembourg,Borsa Italiana,MIL,EUR,Small Cap,Industrials,Shipping,stratified
+fd:PTNBA0AM0006,"Novabase S.G.P.S., S.A.",PTNBA0AM0006,NBA.LS,Portugal,Euronext Lisbon,LIS,EUR,Small Cap,Information Technology,IT Services,stratified
+fd:IE00BF2NR112,Greencoat Renewables PLC,IE00BF2NR112,GRP.F,Ireland,Frankfurt Stock Exchange,FRA,EUR,Small Cap,Utilities,Power Producers & Renewables,stratified
+fd:CY0101162119,SED Energy Holdings Plc,CY0101162119,ENH.OL,Cyprus,Euronext Oslo Børs,OSL,NOK,Small Cap,Energy,Oilfield Services & Equipment,stratified
+fd:DK0010237643,PARKEN Sport & Entertainment A/S,DK0010237643,PARKEN.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Small Cap,Communication Services,Entertainment,stratified
+fd:PLTRCZN00016,Tarczynski S.A.,PLTRCZN00016,TAR.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Small Cap,Consumer Staples,Food Products,stratified
+fd:BG1100003166,Shelly Group SE,BG1100003166,SLYG.DE,Bulgaria,XETRA,GER,EUR,Small Cap,Information Technology,Electronic Components & Instruments,stratified
+fd:DE0006131204,LS Invest AG,DE0006131204,IFA.HM,Germany,Hamburg Stock Exchange,HAM,EUR,Small Cap,Consumer Discretionary,Hospitality & Leisure,stratified
+fd:BE0003874915,Fagron NV,BE0003874915,FAGR.BR,Belgium,Euronext Brussels,BRU,EUR,Small Cap,Health Care,Pharmaceuticals,stratified
+fd:CZ0008040318,"MONETA Money Bank, a.s.",CZ0008040318,MONET.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Mid Cap,Financials,Banks,stratified
+fd:AT0000641352,CA Immobilien Anlagen AG,AT0000641352,CAI.VI,Austria,Vienna Stock Exchange,VIE,EUR,Mid Cap,Real Estate,Real Estate Development & Services,stratified
+fd:FI0009007884,Elisa Oyj,FI0009007884,ELISA.HE,Finland,Nasdaq Helsinki,HEL,EUR,Mid Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:IT0001207098,Acea S.p.A.,IT0001207098,ACE.MI,Italy,Borsa Italiana,MIL,EUR,Mid Cap,Utilities,Multi-Utilities,stratified
+fd:NL0010949392,Cnova N.V.,NL0010949392,5CN.MU,Netherlands,Munich Stock Exchange,MUN,EUR,Mid Cap,Consumer Discretionary,General & Online Retail,stratified
+fd:CY0200751713,Theon International PLC,CY0200751713,THEON.AS,Cyprus,Euronext Amsterdam,AMS,EUR,Mid Cap,Industrials,Aerospace & Defense,stratified
+fd:GRS298343005,Hellenic Petroleum S.A.,GRS298343005,ELPE.AT,Greece,Euronext Athens,ATH,EUR,Mid Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:PTPTI0AM0006,Navigator Company SA,PTPTI0AM0006,NVG.LS,Portugal,Euronext Lisbon,LIS,EUR,Mid Cap,Materials,Paper & Wood Products,stratified
+fd:ES0139140174,"Inmobiliaria Colonial, SOCIMI, S.A.",ES0139140174,COL.VI,Spain,Vienna Stock Exchange,VIE,EUR,Mid Cap,Real Estate,Office REITs,stratified
+fd:SE0011337708,AAK AB (publ.),SE0011337708,AAK.ST,Sweden,Nasdaq Stockholm,STO,SEK,Mid Cap,Consumer Staples,Food Products,stratified
+fd:CZ0009008942,Colt CZ Group SE,CZ0009008942,COLT.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Mid Cap,Industrials,Aerospace & Defense,stratified
+fd:LU1068091351,Brederode SA,LU1068091351,BREB.BR,Luxembourg,Euronext Brussels,BRU,EUR,Mid Cap,Financials,Capital Markets,stratified
+fd:DK0061802139,ALK-Abelló A/S,DK0061802139,ALK-B.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Mid Cap,Health Care,Biotechnology,stratified
+fd:NO0010736879,Vend Marketplaces ASA,NO0010736879,VEND.OL,Norway,Euronext Oslo Børs,OSL,NOK,Mid Cap,Communication Services,Internet Media & Services,stratified
+fd:IE0000669501,Glanbia plc,IE0000669501,GL9.F,Ireland,Frankfurt Stock Exchange,FRA,EUR,Mid Cap,Consumer Staples,Food Products,stratified
+fd:PLENEA000013,Enea S.A.,PLENEA000013,ENA.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Mid Cap,Utilities,Electric Utilities,stratified
+fd:DE0006084403,HORNBACH Baumarkt AG,DE0006084403,HBM.HM,Germany,Hamburg Stock Exchange,HAM,EUR,Mid Cap,Consumer Discretionary,Specialty Retail,stratified
+fd:FI0009000277,TietoEVRY Oyj,FI0009000277,TIETO.HE,Finland,Nasdaq Helsinki,HEL,EUR,Mid Cap,Information Technology,IT Services,stratified
+fd:FR0012333284,ABIVAX Societe Anonyme,FR0012333284,ABVX.PA,France,Euronext Paris,PAR,EUR,Mid Cap,Health Care,Biotechnology,stratified
+fd:AT0000937503,Voestalpine AG,AT0000937503,VOE.VI,Austria,Vienna Stock Exchange,VIE,EUR,Mid Cap,Materials,Mining & Metals,stratified
+fd:HU0000061726,OTP Bank Nyrt.,HU0000061726,OTP.BD,Hungary,Budapest Stock Exchange,BUD,HUF,Large Cap,Financials,Banks,stratified
+fd:BE0003822393,Elia Group SA/NV,BE0003822393,ELI.BR,Belgium,Euronext Brussels,BRU,EUR,Large Cap,Utilities,Electric Utilities,stratified
+fd:IT0003132476,Eni S.p.A.,IT0003132476,ENI.MI,Italy,Borsa Italiana,MIL,EUR,Large Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:CZ0005112300,"CEZ, a. s.",CZ0005112300,CEZ.PR,Czech Republic,Prague Stock Exchange,PRA,CZK,Large Cap,Utilities,Power Producers & Renewables,stratified
+fd:NL0000009082,Koninklijke KPN N.V.,NL0000009082,KPN.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Large Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:PTJMT0AE0001,"Jeronimo Martins, SGPS, S.A.",PTJMT0AE0001,JMT.LS,Portugal,Euronext Lisbon,LIS,EUR,Large Cap,Consumer Staples,Grocery & Drug Retail,stratified
+fd:SE0000872095,Swedish Orphan Biovitrum AB,SE0000872095,SOBI.ST,Sweden,Nasdaq Stockholm,STO,SEK,Large Cap,Health Care,Pharmaceuticals,stratified
+fd:GRS830003000,Alpha Services and Holdings S.A.,GRS830003000,ALPHA.AT,Greece,Euronext Athens,ATH,EUR,Large Cap,Financials,Banks,stratified
+fd:DK0010244425,A.P. Moller - Maersk A/S,DK0010244425,MAERSK-A.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Large Cap,Industrials,Shipping,stratified
+fd:LU0075646355,Subsea 7 S.A.,LU0075646355,SUBC.OL,Luxembourg,Euronext Oslo Børs,OSL,NOK,Large Cap,Energy,Oilfield Services & Equipment,stratified
+fd:ES0178430E18,"Telefonica, S.A.",ES0178430E18,1TEF.MI,Spain,Borsa Italiana,MIL,EUR,Large Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:IE00B4BNMY34,Accenture Plc Class A,IE00B4BNMY34,CSA.DE,Ireland,XETRA,GER,EUR,Large Cap,Information Technology,IT Services,stratified
+fd:NO0005052605,Norsk Hydro ASA,NO0005052605,NHY.OL,Norway,Euronext Oslo Børs,OSL,NOK,Large Cap,Materials,Mining & Metals,stratified
+fd:FR0013326246,Unibail-Rodamco-Westfield SE,FR0013326246,URW.PA,France,Euronext Paris,PAR,EUR,Large Cap,Real Estate,Diversified REITs,stratified
+fd:PLPKN0000018,Polski Koncern Naftowy ORLEN Spólka Akcyjna,PLPKN0000018,PKN.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Large Cap,Energy,"Oil, Gas & Fuels",stratified
+fd:FI0009000202,Kesko Oyj,FI0009000202,KESKOB.HE,Finland,Nasdaq Helsinki,HEL,EUR,Large Cap,Consumer Staples,Grocery & Drug Retail,stratified
+fd:AT000000STR1,Strabag SE,AT000000STR1,STR.VI,Austria,Vienna Stock Exchange,VIE,EUR,Large Cap,Industrials,Construction & Engineering,stratified
+fd:BE0003739530,UCB S.A.,BE0003739530,UCB.BR,Belgium,Euronext Brussels,BRU,EUR,Large Cap,Health Care,Biotechnology,stratified
+fd:NL00150001Q9,Stellantis N.V.,NL00150001Q9,STLAP.PA,Netherlands,Euronext Paris,PAR,EUR,Large Cap,Consumer Discretionary,Automobiles,stratified
+fd:PTEDP0AM0009,"EDP - Energias de Portugal, S.A.",PTEDP0AM0009,EDP.LS,Portugal,Euronext Lisbon,LIS,EUR,Large Cap,Utilities,Multi-Utilities,stratified
+fd:SE0000108656,Telefonaktiebolaget LM Ericsson (publ),SE0000108656,ERIC-B.ST,Sweden,Nasdaq Stockholm,STO,SEK,Large Cap,Information Technology,Networking & Communications Equipment,stratified
+fd:GRS829003003,Eurobank Ergasias Services and Holdings S.A.,GRS829003003,EUROB.AT,Greece,Euronext Athens,ATH,EUR,Large Cap,Financials,Banks,stratified
+fd:IE0001827041,CRH plc,IE0001827041,CRG.F,Ireland,Frankfurt Stock Exchange,FRA,EUR,Large Cap,Materials,Building Materials,stratified
+fd:DK0010181759,Carlsberg A/S,DK0010181759,CARL-B.CO,Denmark,Nasdaq Copenhagen,CPH,DKK,Large Cap,Consumer Staples,Beverages,stratified
+fd:IT0005712671,Telecom Italia S.p.A.,IT0005712671,TIT.MI,Italy,Borsa Italiana,MIL,EUR,Large Cap,Communication Services,Fixed & Integrated Telecom,stratified
+fd:ES0125220311,"Acciona, S.A.",ES0125220311,ANA.VI,Spain,Vienna Stock Exchange,VIE,EUR,Large Cap,Industrials,Construction & Engineering,stratified
+fd:LU2607735342,Arrival,LU2607735342,47K.F,Luxembourg,Frankfurt Stock Exchange,FRA,EUR,Large Cap,Consumer Discretionary,Automobiles,stratified
+fd:NO0010234552,Aker ASA,NO0010234552,AKER.OL,Norway,Euronext Oslo Børs,OSL,NOK,Large Cap,Energy,Oilfield Services & Equipment,stratified
+fd:PLKGHM000017,KGHM Polska Miedz S.A.,PLKGHM000017,KGH.WA,Poland,Warsaw Stock Exchange,WSE,PLN,Large Cap,Materials,Mining & Metals,stratified
+fd:FI0009014377,Orion Oyj Class B,FI0009014377,ORNBV.HE,Finland,Nasdaq Helsinki,HEL,EUR,Large Cap,Health Care,Pharmaceuticals,stratified
+fd:NL0012866412,BE Semiconductor Industries N.V.,NL0012866412,BESI.AS,Netherlands,Euronext Amsterdam,AMS,EUR,Large Cap,Information Technology,Semiconductors & Chip Equipment,stratified
+fd:DE000A1ML7J1,Vonovia SE,DE000A1ML7J1,VNA.DE,Germany,XETRA,GER,EUR,Large Cap,Real Estate,Real Estate Development & Services,stratified
+fd:FR0010208488,Engie S.A.,FR0010208488,ENGI.PA,France,Euronext Paris,PAR,EUR,Large Cap,Utilities,Multi-Utilities,stratified
+fd:BE0003604155,Lotus Bakeries NV,BE0003604155,LOTB.BR,Belgium,Euronext Brussels,BRU,EUR,Large Cap,Consumer Staples,Food Products,stratified
+fd:GRS003003035,National Bank of Greece S.A.,GRS003003035,ETE.AT,Greece,Euronext Athens,ATH,EUR,Large Cap,Financials,Banks,stratified
+fd:PTGAL0AM0009,"Galp Energia, SGPS, S.A.",PTGAL0AM0009,GALP.LS,Portugal,Euronext Lisbon,LIS,EUR,Large Cap,Energy,"Oil, Gas & Fuels",stratified
