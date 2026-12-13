@@ -135,6 +135,8 @@ class FinancialMetricTests(unittest.TestCase):
         first = industrial_instrument()
         second = industrial_instrument()
         second.update({"name": "Second", "ticker": "SE.PA", "isin": "FR0000000002"})
+        second["info"]["symbol"] = "SE.PA"
+        second["info"]["name"] = "Second"
         first["metrics"] = calculate_metrics(first, first["risk_free_rates"])
         second["metrics"] = calculate_metrics(second, second["risk_free_rates"])
         panel = score_panel([first, second])
@@ -166,6 +168,8 @@ class FinancialMetricTests(unittest.TestCase):
         first = industrial_instrument()
         second = industrial_instrument()
         second.update({"name": "Second", "ticker": "SE.PA", "isin": "FR0000000002"})
+        second["info"]["symbol"] = "SE.PA"
+        second["info"]["name"] = "Second"
         for instrument in (first, second):
             instrument["metrics"] = calculate_metrics(instrument, instrument["risk_free_rates"])
         first["metrics"]["operating_margin_stability_3y_pct"] = {"value": None, "status": UNAVAILABLE, "reason": "missing"}
