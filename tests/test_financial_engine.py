@@ -142,8 +142,37 @@ class FinancialMetricTests(unittest.TestCase):
         potential = panel["high_potential"]
         self.assertEqual(quality["eligible_count"], 2)
         self.assertEqual(potential["eligible_count"], 2)
+        self.assertEqual(quality["ranked"][0]["peer_group"], "industrials")
+        self.assertEqual(quality["ranked"][0]["covered_weight_pct"], 100.0)
         self.assertTrue(all(0 <= row["score"] <= 100 for row in quality["ranked"]))
         self.assertTrue(all(row["pea_status"] == "unknown" for row in potential["ranked"]))
+
+    def test_strategy_weights_total_one_hundred_and_require_eighty_percent_coverage(self):
+        from scripts.financial_engine import STRATEGY_CONFIG
+        for strategy in STRATEGY_CONFIG.values():
+            self.assertEqual(sum(strategy["weights"].values()), 100)
+            self.assertEqual(sum(strategy["financial_weights"].values()), 100)
+            self.assertEqual(strategy["minimum_weight_pct"], 80)
+
+    def test_growth_quality_rejects_negative_revenue_growth(self):
+        instrument = industrial_instrument()
+        instrument["metrics"] = calculate_metrics(instrument, instrument["risk_free_rates"])
+        instrument["metrics"]["revenue_cagr_3y_pct"]["value"] = -2.0
+        result = score_panel([instrument])["growth_quality"]["all"][0]
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("négative ou nulle" in reason for reason in result["exclusion_reasons"]))
+
+    def test_growth_quality_has_fixed_weight_missing_data_penalty(self):
+        first = industrial_instrument()
+        second = industrial_instrument()
+        second.update({"name": "Second", "ticker": "SE.PA", "isin": "FR0000000002"})
+        for instrument in (first, second):
+            instrument["metrics"] = calculate_metrics(instrument, instrument["risk_free_rates"])
+        first["metrics"]["operating_margin_stability_3y_pct"] = {"value": None, "status": UNAVAILABLE, "reason": "missing"}
+        result = score_panel([first, second])["growth_quality"]["all"]
+        first_row = next(row for row in result if row["ticker"] == first["ticker"])
+        second_row = next(row for row in result if row["ticker"] == second["ticker"])
+        self.assertLessEqual(first_row["score"], second_row["score"])
 
     def test_quality_rejects_missing_mandatory_growth(self):
         instrument = industrial_instrument()
