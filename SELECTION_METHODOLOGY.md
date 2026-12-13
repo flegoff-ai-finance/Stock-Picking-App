@@ -70,15 +70,15 @@ Les seuils sont des paramètres initiaux, pas des niveaux optimisés. Ils ne dé
 
 ## État actuel et limites
 
-Le panel de recherche est désormais paramétré pour 60 titres (5 références + 55 titres stratifiés). Le fichier de résultats existant reste celui du dernier benchmark effectivement exécuté : il ne devient pas un panel de 60 tant qu’une collecte autorisée ou une source alternative n’a pas alimenté les 30 nouveaux titres.
+Le panel de recherche d'identité est désormais élargi à 150 titres dans `data/financial_panel_sample_150.csv` : les 60 titres précédents sont conservés et 90 nouveaux titres stratifiés sont ajoutés. Il contient 150 ISIN et tickers distincts, avec une diversification des 90 ajouts sur 24 pays et 12 secteurs. Les six Mega Cap déjà présents sont conservés ; l'univers source ne fournit pas assez de Mega Cap domestiques supplémentaires, d'où une part plus importante de Large Cap. Ce CSV contient uniquement des métadonnées d'identification, pas de données financières.
 
 Le registre technique contient encore sept titres pilotes et ne constitue pas un univers PEA exhaustif. Le code de sélection accepte désormais séparément un univers de découverte et le registre PEA : le premier screening est réalisé sans filtre PEA, puis la vérification PEA intervient en couche 2 avec remplacement par les candidats suivants. L'application est prête à charger `data/discovery_financials.json`, mais ce fichier n'est pas encore produit ; tant qu'il est absent, l'interface reste explicitement en mode pilote et utilise les sept titres existants. Aucun screening élargi ni classement sur 3 691 sociétés ne doit être considéré comme exécuté à ce stade. L'étape suivante est d'alimenter ce fichier avec des données financières et de marché documentées, sans scraper les sites dont les conditions interdisent l'extraction.
 
 Le score final affiché est une mesure de classement relative, pas une probabilité de hausse ni une garantie de performance. Les données de fournisseurs gratuits peuvent être retardées, incomplètes ou soumises à des restrictions d'usage et de redistribution.
 
-## Moteur financier — panel Yahoo de 30 titres
+## Moteur financier — benchmark historique Yahoo de 30 titres
 
-Le panel est une couche de recherche indépendante des portefeuilles PEA. Il utilise les cinq titres obligatoires du benchmark, plus 25 titres stratifiés depuis `data/discovery_universe.csv`. La vérification PEA est jointe par ISIN et reste obligatoire avant tout usage portefeuille ; le classement financier ne transforme jamais `unverified_pea` en titre éligible.
+Ce benchmark historique de 30 titres reste distinct du nouveau panel d'identité de 150 titres. Il utilise les cinq titres obligatoires, plus 25 titres stratifiés depuis `data/discovery_universe.csv`. La vérification PEA est jointe par ISIN et reste obligatoire avant tout usage portefeuille ; le classement financier ne transforme jamais `unverified_pea` en titre éligible.
 
 ### Formules et statuts
 
@@ -95,7 +95,7 @@ Banques et assurances utilisent un profil séparé : FCF opérationnel, marge FC
 
 ### Stratégies du panel et pondérations
 
-Les poids sont centralisés dans `scripts/financial_engine.py` (`STRATEGY_CONFIG`) ; le premier filtre est paramétré à 150, l'analyse stratégique à 25 et le portefeuille virtuel final à 5–10 lignes (`PIPELINE_CONFIG`). Le panel actuel de 30 est un échantillon de test, pas une limite d'architecture.
+Les poids sont centralisés dans `scripts/financial_engine.py` (`STRATEGY_CONFIG`) ; le premier filtre est paramétré à 150, l'analyse stratégique à 25 et le portefeuille virtuel final à 5–10 lignes (`PIPELINE_CONFIG`). Le benchmark financier Yahoo de 30 titres est historique ; le nouveau panel d'identité de 150 titres n'a pas encore été enrichi en données financières.
 
 | Stratégie | Pondérations | Éligibilité financière |
 |---|---|---|
@@ -108,6 +108,6 @@ Pour chaque cohorte, chaque facteur devient un percentile entre 0 et 100 ; un sc
 
 ### Cache et exécution
 
-`scripts/refresh_selection_panel.py` lit le cache local 24 heures avant de requêter Yahoo, limite la collecte à l'échantillon de 30 et effectue les appels séquentiellement. Le cache brut réside dans `%LOCALAPPDATA%/StockPickingApp/yahoo_financial_panel_cache.json`, hors du dépôt. `--offline` reconstruit le snapshot sans réseau. Le JSON `data/financial_selection_panel.json` contient uniquement les données dérivées, les statuts et la provenance nécessaires à l'application.
+`scripts/refresh_selection_panel.py` lit le cache local 24 heures avant de requêter Yahoo, limite la collecte à l'ancien échantillon de 60 configuré dans ce script et effectue les appels séquentiellement. Le cache brut réside dans `%LOCALAPPDATA%/StockPickingApp/yahoo_financial_panel_cache.json`, hors du dépôt. `--offline` reconstruit le snapshot sans réseau. Le JSON `data/financial_selection_panel.json` contient uniquement les données dérivées, les statuts et la provenance nécessaires à l'application.
 
 Le taux ECB a répondu HTTP 503 pendant ce premier panel : le Sharpe reste donc indisponible pour les 30 titres. Aucun appel ROIC.ai n'a été effectué ; seuls les cinq ROIC de son snapshot antérieur sont comparés quand Yahoo permet un calcul de même période.
