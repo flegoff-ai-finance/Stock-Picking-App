@@ -30,7 +30,7 @@ CACHE_TTL_HOURS = 24
 REQUEST_PAUSE_SECONDS = 1.0
 PANEL_CAPS = {
     "Nano Cap": 4, "Micro Cap": 7, "Small Cap": 11,
-    "Mid Cap": 13, "Large Cap": 14, "Mega Cap": 6,
+    "Mid Cap": 13, "Large Cap": 17, "Mega Cap": 3,
 }
 MANDATORY = [
     ("LVMH", "MC.PA", "FR0000121014"),
