@@ -111,3 +111,48 @@ Pour chaque cohorte, chaque facteur devient un percentile entre 0 et 100 ; un sc
 `scripts/refresh_selection_panel.py` lit le cache local 24 heures avant de requêter Yahoo, limite la collecte à l'ancien échantillon de 60 configuré dans ce script et effectue les appels séquentiellement. Le cache brut réside dans `%LOCALAPPDATA%/StockPickingApp/yahoo_financial_panel_cache.json`, hors du dépôt. `--offline` reconstruit le snapshot sans réseau. Le JSON `data/financial_selection_panel.json` contient uniquement les données dérivées, les statuts et la provenance nécessaires à l'application.
 
 Le taux ECB a répondu HTTP 503 pendant ce premier panel : le Sharpe reste donc indisponible pour les 30 titres. Aucun appel ROIC.ai n'a été effectué ; seuls les cinq ROIC de son snapshot antérieur sont comparés quand Yahoo permet un calcul de même période.
+
+
+## Mise à jour du moteur — règles validées (décembre 2026)
+
+Cette section fait foi pour les deux stratégies fondamentales prioritaires et remplace les anciennes pondérations décrites plus haut. Momentum et Value restent hors périmètre de cette mise à jour.
+
+### Growth Quality — entreprises de qualité en croissance
+
+| Facteur industriel | Poids |
+|---|---:|
+| CAGR du chiffre d'affaires sur 3 ans | 20 % |
+| CAGR du BPA historique sur 3 ans | 15 % |
+| ROIC | 20 % |
+| Marge opérationnelle | 15 % |
+| Marge de FCF | 15 % |
+| Dette nette / EBITDA | 10 % |
+| Stabilité de la marge opérationnelle | 5 % |
+
+Pour les banques et assurances, un profil financier distinct est utilisé : croissance du CA 20 %, croissance du résultat net 25 %, ROE 25 %, croissance BPA estimée à 1 an 15 % et à 5 ans 15 %. Les ratios industriels (ROIC, FCF, dette nette/EBITDA et marge opérationnelle) ne leur sont pas appliqués.
+
+Conditions d'éligibilité : couverture d'au moins 80 % des poids, au moins cinq facteurs industriels ou quatre facteurs financiers, croissance du CA obligatoire et positive, ROIC ou marge FCF obligatoire pour les industriels, ROE obligatoire pour les sociétés financières. Une société industrielle dont le FCF est négatif sur au moins deux des trois derniers exercices est exclue lorsque cette information est calculable.
+
+### Fort potentiel — croissance et accélération
+
+| Facteur industriel | Poids |
+|---|---:|
+| CAGR du chiffre d'affaires sur 3 ans | 20 % |
+| Accélération de la croissance du CA | 15 % |
+| Croissance BPA estimée à 5 ans | 20 % |
+| CAGR du résultat opérationnel sur 3 ans | 15 % |
+| Marge opérationnelle | 10 % |
+| PEG classique | 10 % |
+| ROIC | 10 % |
+
+Le profil financier distinct utilise : CAGR du CA 20 %, CAGR du résultat net 20 %, croissance BPA estimée à 5 ans 20 %, ROE 20 %, PEG 10 % et croissance BPA estimée à 1 an 10 %. Les conditions d'éligibilité sont une couverture d'au moins 80 %, cinq facteurs disponibles, un CAGR du CA disponible et au moins un indicateur de croissance positif.
+
+### Qualité des données et calcul des scores
+
+- Les facteurs essentiels indisponibles entraînent l'exclusion ; la couverture minimale est de 80 %.
+- Les facteurs secondaires manquants ne sont pas remplacés par zéro et leurs poids ne sont pas redistribués : le score est calculé sur une base fixe de 100, ce qui pénalise la couverture incomplète.
+- Les contrôles explicitement non conformes sur la devise, l'identité ticker/nom ou l'équilibre du bilan entraînent l'exclusion.
+- Les percentiles sont calculés au sein d'un groupe de pairs sectoriel ; les banques et les assurances disposent de groupes distincts.
+- Les ratios de valorisation et d'endettement restent des facteurs de classement ; aucun seuil absolu arbitraire de dette ou de PEG n'est ajouté sans validation et backtest.
+- Les métriques dérivées (accélération du CA, stabilité de marge et CAGR historique du BPA) ne sont calculées que si les exercices nécessaires sont présents et cohérents.
+- Les critères prudentiels spécifiques aux banques (CET1, qualité des actifs) et aux assureurs (Solvabilité II, couverture SCR) ne sont pas encore intégrés : ils nécessitent des données réglementaires fiables. Le profil financier actuel reste donc une première approximation fondée sur les états financiers disponibles.
