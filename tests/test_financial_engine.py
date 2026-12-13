@@ -178,6 +178,17 @@ class FinancialMetricTests(unittest.TestCase):
         second_row = next(row for row in result if row["ticker"] == second["ticker"])
         self.assertLessEqual(first_row["score"], second_row["score"])
 
+    def test_growth_quality_rejects_recurring_negative_fcf(self):
+        instrument = industrial_instrument()
+        for row in instrument["cash_flow"][:3]:
+            row["operating_cash_flow"] = 5.0
+            row["capex"] = -10.0
+        instrument["metrics"] = calculate_metrics(instrument, instrument["risk_free_rates"])
+        self.assertEqual(instrument["metrics"]["fcf_negative_years_3y"]["value"], 3)
+        result = score_panel([instrument])["growth_quality"]["all"][0]
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("FCF négatif" in reason for reason in result["exclusion_reasons"]))
+
     def test_quality_rejects_missing_mandatory_growth(self):
         instrument = industrial_instrument()
         instrument["metrics"] = calculate_metrics(instrument, instrument["risk_free_rates"])
